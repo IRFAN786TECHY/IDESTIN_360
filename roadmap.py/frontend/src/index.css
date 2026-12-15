@@ -1,0 +1,336 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --accent: #0a0a0a;
+    --accent-rgb: 10 10 10;
+    --accent-hover: #262626;
+    --accent-hover-rgb: 38 38 38;
+    --accent-glow: rgba(10, 10, 10, 0.12);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    position: relative;
+    background-color: #0a1f52;
+    background-image: linear-gradient(135deg, #f4f8ff 0%, #c6defc 22%, #2f6fd0 54%, #0b2a6b 82%, #0a1f52 100%);
+    background-attachment: fixed;
+    color: #0a0a0a;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23F4F8FF'/%3E%3Cstop offset='22%25' stop-color='%23D6E6FD'/%3E%3Cstop offset='54%25' stop-color='%232F6FD0'/%3E%3Cstop offset='82%25' stop-color='%230B2A6B'/%3E%3Cstop offset='100%25' stop-color='%230A1F52'/%3E%3C/linearGradient%3E%3ClinearGradient id='diag1' x1='0%25' y1='0%25' x2='90%25' y2='80%25'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%23FFFFFF' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='wave1' x1='15%25' y1='10%25' x2='95%25' y2='95%25'%3E%3Cstop offset='0%25' stop-color='%2393C5FD' stop-opacity='0.22'/%3E%3Cstop offset='100%25' stop-color='%230B2A6B' stop-opacity='0.38'/%3E%3C/linearGradient%3E%3ClinearGradient id='wave2' x1='30%25' y1='40%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232F6FD0' stop-opacity='0.24'/%3E%3Cstop offset='100%25' stop-color='%230A1F52' stop-opacity='0.55'/%3E%3C/linearGradient%3E%3CradialGradient id='glow'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0.9'/%3E%3Cstop offset='40%25' stop-color='%23BFDBFE' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23BFDBFE' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23bg)'/%3E%3Cpath d='M0,0 L780,0 C560,240 320,440 0,580 Z' fill='url(%23diag1)'/%3E%3Cpath d='M520,0 L1440,0 L1440,460 C1160,340 880,220 520,0 Z' fill='%232F6FD0' fill-opacity='0.14'/%3E%3Cpath d='M-60,670 C280,500 620,650 960,400 C1180,240 1330,150 1500,110 L1500,960 L-60,960 Z' fill='url(%23wave1)'/%3E%3Cpath d='M160,920 C470,730 810,760 1120,515 C1285,385 1390,315 1500,285 L1500,960 Z' fill='url(%23wave2)'/%3E%3Cg fill='none' stroke='%23E0F2FE' stroke-width='1'%3E%3Cpath d='M-40,560 C340,420 720,600 1080,410 C1260,315 1370,260 1500,240' stroke-opacity='0.16'/%3E%3Cpath d='M-40,584 C340,444 720,624 1080,434 C1260,339 1370,284 1500,264' stroke-opacity='0.14'/%3E%3Cpath d='M-40,608 C340,468 720,648 1080,458 C1260,363 1370,308 1500,288' stroke-opacity='0.12'/%3E%3Cpath d='M-40,632 C340,492 720,672 1080,482 C1260,387 1370,332 1500,312' stroke-opacity='0.11'/%3E%3Cpath d='M-40,656 C340,516 720,696 1080,506 C1260,411 1370,356 1500,336' stroke-opacity='0.10'/%3E%3Cpath d='M-40,680 C340,540 720,720 1080,530 C1260,435 1370,380 1500,360' stroke-opacity='0.09'/%3E%3Cpath d='M-40,704 C340,564 720,744 1080,554 C1260,459 1370,404 1500,384' stroke-opacity='0.08'/%3E%3C/g%3E%3Ccircle cx='1060' cy='210' r='10' fill='url(%23glow)'/%3E%3Ccircle cx='1060' cy='210' r='1.8' fill='%23FFFFFF' fill-opacity='0.7'/%3E%3Ccircle cx='1240' cy='380' r='12' fill='url(%23glow)'/%3E%3Ccircle cx='1240' cy='380' r='2' fill='%23FFFFFF' fill-opacity='0.65'/%3E%3Ccircle cx='880' cy='690' r='9' fill='url(%23glow)'/%3E%3Ccircle cx='880' cy='690' r='1.5' fill='%23E0F2FE' fill-opacity='0.65'/%3E%3Ccircle cx='1165' cy='635' r='8' fill='url(%23glow)'/%3E%3Ccircle cx='1165' cy='635' r='1.4' fill='%23FFFFFF' fill-opacity='0.6'/%3E%3Cg transform='translate(1338 808)'%3E%3Ccircle cx='0' cy='0' r='22' fill='url(%23glow)'/%3E%3Cpath d='M0,-14 Q1.8,-1.8 14,0 Q1.8,1.8 0,14 Q-1.8,1.8 -14,0 Q-1.8,-1.8 0,-14 Z' fill='%23F4F8FF' fill-opacity='0.78'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #0a0a0a;
+    outline-offset: 2px;
+  }
+
+  /* Custom sleek sky-blue scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #e6e9ed;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0a0a0a;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A0A0A] px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-neutral-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#C5CCD3] bg-[#E6E9ED] px-4 py-2.5 text-sm font-medium text-[#0A0A0A] transition-all duration-200 hover:border-[#0A0A0A] hover:bg-[#DDE1E6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .card-mono {
+    @apply rounded-2xl border border-[#C5CCD3] bg-[#F1F3F5] transition-all duration-200 hover:border-slate-500;
+  }
+
+  .surface-mono {
+    @apply rounded-2xl border border-[#C5CCD3] bg-[#E6E9ED];
+  }
+
+  .input-mono {
+    @apply w-full rounded-xl border border-[#C5CCD3] bg-[#E6E9ED] px-4 py-3 text-sm text-[#0A0A0A] placeholder-[#5B6670] outline-none transition-all focus:border-[#0A0A0A] focus:bg-[#F1F3F5] focus:ring-2 focus:ring-[#0A0A0A]/15;
+  }
+
+  .link-accent {
+    @apply text-[#0A0A0A] underline-offset-4 transition-colors hover:text-slate-700 hover:underline;
+  }
+}
+
+/* Transparent page wrappers so global blue wave backdrop shows behind all pages */
+.bg-grid-mono {
+  background-color: transparent;
+  background-image: none;
+}
+
+/* Sign In wrapper preserving Phoenix decoration container (scoped to Sign In only) */
+.auth-phoenix-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+  background-image: none;
+}
+
+.auth-phoenix-bg .auth-phoenix-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.auth-phoenix-bg .auth-phoenix-bird-wrap {
+  position: absolute;
+  right: -1%;
+  top: 50%;
+  width: clamp(340px, 40vw, 580px);
+  transform: translate3d(0, -50%, 0);
+  opacity: 0.72;
+  will-change: transform;
+  animation: phoenixFlightPath 15s ease-in-out infinite;
+}
+
+.auth-phoenix-bg .auth-phoenix-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.auth-phoenix-bg .auth-phoenix-wing-left {
+  transform-origin: 262px 236px;
+  animation: phoenixWingLeft 2.9s ease-in-out infinite;
+}
+
+.auth-phoenix-bg .auth-phoenix-wing-right {
+  transform-origin: 292px 228px;
+  animation: phoenixWingRight 2.9s ease-in-out infinite;
+  animation-delay: -0.22s;
+}
+
+.auth-phoenix-bg .auth-phoenix-tail {
+  transform-origin: 282px 294px;
+  animation: phoenixTailSway 3.8s ease-in-out infinite;
+  animation-delay: -0.85s;
+}
+
+.auth-phoenix-bg .auth-phoenix-reflection {
+  animation: phoenixGlowPulse 5.4s ease-in-out infinite;
+}
+
+.auth-phoenix-bg .auth-phoenix-glow {
+  animation: phoenixGlowPulse 4.8s ease-in-out infinite;
+}
+
+.auth-phoenix-bg .auth-sparkle-dot {
+  animation: phoenixEmberRise 5.4s ease-in-out infinite;
+}
+
+.auth-phoenix-bg .auth-sparkle-1 {
+  animation-delay: 0s;
+}
+
+.auth-phoenix-bg .auth-sparkle-2 {
+  animation-delay: 1.2s;
+  animation-duration: 6s;
+}
+
+.auth-phoenix-bg .auth-sparkle-3 {
+  animation-delay: 2.3s;
+  animation-duration: 5s;
+}
+
+.auth-phoenix-bg .auth-sparkle-4 {
+  animation-delay: 0.7s;
+  animation-duration: 6.4s;
+}
+
+.auth-phoenix-bg .auth-sparkle-5 {
+  animation-delay: 1.8s;
+  animation-duration: 5.8s;
+}
+
+.auth-phoenix-bg .auth-sparkle-6 {
+  animation-delay: 3.1s;
+  animation-duration: 6.2s;
+}
+
+.auth-phoenix-bg .auth-phoenix-star {
+  position: absolute;
+  right: 36px;
+  bottom: 32px;
+  width: 26px;
+  height: 26px;
+  opacity: 0.78;
+  animation: phoenixSparkle 4.6s ease-in-out infinite;
+}
+
+/* Slow graceful figure-eight flight path with gentle banking tilt */
+@keyframes phoenixFlightPath {
+  0%,
+  100% {
+    transform: translate3d(0px, -50%, 0) rotate(0deg);
+  }
+  12.5% {
+    transform: translate3d(12px, calc(-50% - 14px), 0) rotate(1.6deg);
+  }
+  25% {
+    transform: translate3d(20px, calc(-50% - 4px), 0) rotate(3deg);
+  }
+  37.5% {
+    transform: translate3d(8px, calc(-50% + 12px), 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(-6px, calc(-50% + 4px), 0) rotate(-2deg);
+  }
+  62.5% {
+    transform: translate3d(-18px, calc(-50% - 12px), 0) rotate(-3.2deg);
+  }
+  75% {
+    transform: translate3d(-12px, calc(-50% - 18px), 0) rotate(-1deg);
+  }
+  87.5% {
+    transform: translate3d(-4px, calc(-50% - 8px), 0) rotate(0.5deg);
+  }
+}
+
+@keyframes phoenixWingLeft {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  45% {
+    transform: rotate(-7.5deg) scaleY(0.91);
+  }
+  75% {
+    transform: rotate(4deg) scaleY(1.03);
+  }
+}
+
+@keyframes phoenixWingRight {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  45% {
+    transform: rotate(7.5deg) scaleY(0.91);
+  }
+  75% {
+    transform: rotate(-4deg) scaleY(1.03);
+  }
+}
+
+@keyframes phoenixTailSway {
+  0%,
+  100% {
+    transform: rotate(-2deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(4deg) translate3d(4px, 6px, 0);
+  }
+}
+
+@keyframes phoenixGlowPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes phoenixEmberRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.65);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-8px, -46px, 0) scale(1.1);
+  }
+}
+
+@keyframes phoenixSparkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 1024px) {
+  .auth-phoenix-bg .auth-phoenix-bird-wrap {
+    width: 320px;
+    right: -36px;
+    opacity: 0.54;
+  }
+}
+
+@media (max-width: 767px) {
+  .auth-phoenix-bg .auth-phoenix-bird-wrap,
+  .auth-phoenix-bg .auth-phoenix-star {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-phoenix-bg .auth-phoenix-bird-wrap,
+  .auth-phoenix-bg .auth-phoenix-wing-left,
+  .auth-phoenix-bg .auth-phoenix-wing-right,
+  .auth-phoenix-bg .auth-phoenix-tail,
+  .auth-phoenix-bg .auth-phoenix-glow,
+  .auth-phoenix-bg .auth-phoenix-reflection,
+  .auth-phoenix-bg .auth-sparkle-dot,
+  .auth-phoenix-bg .auth-phoenix-star {
+    animation: none !important;
+  }
+  .auth-phoenix-bg .auth-sparkle-dot {
+    opacity: 0.6;
+  }
+}

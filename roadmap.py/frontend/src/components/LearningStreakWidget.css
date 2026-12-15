@@ -1,0 +1,352 @@
+/* Scoped styles and GPU-friendly transform/opacity animations for LearningStreakWidget */
+
+.cp90-streak-widget {
+  position: relative;
+  overflow: hidden;
+}
+
+.cp90-streak-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 54px;
+  flex-shrink: 0;
+}
+
+.cp90-streak-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Celebration pop on streak increase */
+.cp90-streak-celebrate {
+  animation: cp90StreakPop 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.cp90-streak-reset-anim {
+  animation: cp90StreakShrinkReset 0.8s ease-in-out 1;
+}
+
+/* Burst sparkles when evolving or incrementing */
+.cp90-burst-spark {
+  opacity: 0;
+  animation: cp90SparkBurst 0.85s ease-out 1 forwards;
+}
+
+.cp90-burst-1 {
+  transform-origin: 18px 16px;
+}
+.cp90-burst-2 {
+  transform-origin: 78px 16px;
+  animation-delay: 0.08s;
+}
+.cp90-burst-3 {
+  transform-origin: 20px 52px;
+  animation-delay: 0.14s;
+}
+.cp90-burst-4 {
+  transform-origin: 76px 50px;
+  animation-delay: 0.05s;
+}
+
+/* Stage 0: Sleeping egg */
+.cp90-egg-body {
+  transform-origin: 48px 46px;
+  animation: cp90Breath 3.6s ease-in-out infinite;
+}
+
+.cp90-egg-zzz {
+  animation: cp90ZzzFloat 2.8s ease-in-out infinite;
+}
+
+/* Stage 1 (Days 1-2): Baby larva wiggle */
+.cp90-baby-group {
+  transform-origin: 48px 42px;
+  animation: cp90BabyWiggle 2.8s ease-in-out infinite;
+}
+
+/* Stage 2 & 3 (Days 3-13): Caterpillar segment crawl */
+.cp90-crawl-group {
+  transform-origin: 48px 42px;
+  animation: cp90CrawlBob 3.2s ease-in-out infinite;
+}
+
+.cp90-seg-a {
+  transform-origin: center;
+  animation: cp90SegWave 1.8s ease-in-out infinite;
+}
+
+.cp90-seg-b {
+  transform-origin: center;
+  animation: cp90SegWave 1.8s ease-in-out infinite;
+  animation-delay: -0.35s;
+}
+
+.cp90-seg-c {
+  transform-origin: center;
+  animation: cp90SegWave 1.8s ease-in-out infinite;
+  animation-delay: -0.7s;
+}
+
+.cp90-munch-head {
+  transform-origin: 62px 36px;
+  animation: cp90MunchNod 1.9s ease-in-out infinite;
+}
+
+.cp90-munch-leaf {
+  transform-origin: 82px 44px;
+  animation: cp90LeafNibble 1.9s ease-in-out infinite;
+}
+
+/* Soft eye blink across larva & caterpillar stages */
+.cp90-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cp90Blink 4.6s ease-in-out infinite;
+}
+
+/* Stage 4 (Days 14-20): Cocoon gentle sway & glow */
+.cp90-cocoon-pendulum {
+  transform-origin: 48px 8px;
+  animation: cp90CocoonSway 4.2s ease-in-out infinite;
+}
+
+.cp90-cocoon-aura {
+  animation: cp90AuraPulse 3s ease-in-out infinite;
+}
+
+/* Stage 5 (Days 21+): Butterfly flapping wings + hover + sparkles */
+.cp90-butterfly-hover {
+  transform-origin: 48px 34px;
+  animation: cp90ButterflyHover 3.4s ease-in-out infinite;
+}
+
+.cp90-wing-left {
+  transform-origin: 46px 34px;
+  animation: cp90WingFlapLeft 2.2s ease-in-out infinite;
+}
+
+.cp90-wing-right {
+  transform-origin: 50px 34px;
+  animation: cp90WingFlapRight 2.2s ease-in-out infinite;
+}
+
+.cp90-butterfly-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cp90SparkTwinkle 2.8s ease-in-out infinite;
+}
+
+.cp90-butterfly-spark-2 {
+  animation-delay: 0.9s;
+  animation-duration: 3.3s;
+}
+
+.cp90-butterfly-spark-3 {
+  animation-delay: 1.7s;
+  animation-duration: 2.5s;
+}
+
+@keyframes cp90Breath {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.04) translateY(-1px);
+  }
+}
+
+@keyframes cp90ZzzFloat {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes cp90BabyWiggle {
+  0%,
+  100% {
+    transform: rotate(-2.5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(-2px);
+  }
+}
+
+@keyframes cp90CrawlBob {
+  0%,
+  100% {
+    transform: translateX(-1.5px) translateY(0);
+  }
+  50% {
+    transform: translateX(2px) translateY(-1.5px);
+  }
+}
+
+@keyframes cp90SegWave {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2px) scaleY(0.96);
+  }
+}
+
+@keyframes cp90MunchNod {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(6deg) translateY(1px);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes cp90LeafNibble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes cp90Blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes cp90CocoonSway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes cp90AuraPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes cp90ButterflyHover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes cp90WingFlapLeft {
+  0%,
+  100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.42) skewY(-6deg);
+  }
+}
+
+@keyframes cp90WingFlapRight {
+  0%,
+  100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.42) skewY(6deg);
+  }
+}
+
+@keyframes cp90SparkTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes cp90StreakPop {
+  0% {
+    transform: scale(0.84);
+  }
+  45% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cp90StreakShrinkReset {
+  0% {
+    transform: scale(1.12);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(0.82);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cp90SparkBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4) translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp90-streak-widget *,
+  .cp90-streak-celebrate,
+  .cp90-streak-reset-anim {
+    animation: none !important;
+    transition: none !important;
+  }
+}
